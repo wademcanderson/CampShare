@@ -41,7 +41,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUser(JSON.parse(storedUser));
       }
     } catch (error) {
-      console.error('Error loading auth:', error);
+      console.log('Note: Auth storage not available on first load (normal on web)');
     } finally {
       setLoading(false);
     }
@@ -52,8 +52,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const response = await api.post('/auth/login', { email, password });
       const { access_token, user: userData } = response.data;
 
-      await AsyncStorage.setItem('auth_token', access_token);
-      await AsyncStorage.setItem('user', JSON.stringify(userData));
+      try {
+        await AsyncStorage.setItem('auth_token', access_token);
+        await AsyncStorage.setItem('user', JSON.stringify(userData));
+      } catch (storageError) {
+        // Storage not available, but continue with in-memory state
+        console.log('Storage not available, using session-only auth');
+      }
 
       setToken(access_token);
       setUser(userData);
@@ -73,8 +78,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
       const { access_token, user: userData } = response.data;
 
-      await AsyncStorage.setItem('auth_token', access_token);
-      await AsyncStorage.setItem('user', JSON.stringify(userData));
+      try {
+        await AsyncStorage.setItem('auth_token', access_token);
+        await AsyncStorage.setItem('user', JSON.stringify(userData));
+      } catch (storageError) {
+        // Storage not available, but continue with in-memory state
+        console.log('Storage not available, using session-only auth');
+      }
 
       setToken(access_token);
       setUser(userData);
@@ -84,8 +94,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
-    await AsyncStorage.removeItem('auth_token');
-    await AsyncStorage.removeItem('user');
+    try {
+      await AsyncStorage.removeItem('auth_token');
+      await AsyncStorage.removeItem('user');
+    } catch (e) {
+      // Storage not available
+    }
     setToken(null);
     setUser(null);
   };

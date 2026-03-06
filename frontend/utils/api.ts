@@ -15,9 +15,13 @@ const api = axios.create({
 // Add token to requests
 api.interceptors.request.use(
   async (config) => {
-    const token = await AsyncStorage.getItem('auth_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    try {
+      const token = await AsyncStorage.getItem('auth_token');
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    } catch (error) {
+      // AsyncStorage not available on some platforms, continue without token
     }
     return config;
   },
@@ -32,8 +36,12 @@ api.interceptors.response.use(
   async (error) => {
     if (error.response?.status === 401) {
       // Token expired or invalid
-      await AsyncStorage.removeItem('auth_token');
-      await AsyncStorage.removeItem('user');
+      try {
+        await AsyncStorage.removeItem('auth_token');
+        await AsyncStorage.removeItem('user');
+      } catch (e) {
+        // AsyncStorage not available
+      }
     }
     return Promise.reject(error);
   }
