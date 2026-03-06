@@ -16,6 +16,8 @@ import { useRouter } from 'expo-router';
 import { useAuth } from '../../contexts/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
 
+import Logo from '../../components/Logo';
+
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -48,9 +50,9 @@ export default function LoginScreen() {
       >
         <ScrollView contentContainerStyle={styles.scrollContent}>
           <View style={styles.header}>
-            <Ionicons name="car-sport" size={64} color="#007AFF" />
-            <Text style={styles.title}>Caravan Rentals</Text>
-            <Text style={styles.subtitle}>Sign in to continue</Text>
+            <Logo size={80} design="design2" />
+            <Text style={styles.title}>CampShare</Text>
+            <Text style={styles.subtitle}>Share the Adventure</Text>
           </View>
 
           <View style={styles.form}>

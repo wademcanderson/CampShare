@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../../contexts/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
+import Logo from '../../components/Logo';
 import { USER_ROLES } from '../../utils/constants';
 
 export default function RegisterScreen() {
@@ -52,9 +53,9 @@ export default function RegisterScreen() {
       >
         <ScrollView contentContainerStyle={styles.scrollContent}>
           <View style={styles.header}>
-            <Ionicons name="car-sport" size={48} color="#007AFF" />
-            <Text style={styles.title}>Create Account</Text>
-            <Text style={styles.subtitle}>Join our caravan community</Text>
+            <Logo size={64} design="design2" />
+            <Text style={styles.title}>Join CampShare</Text>
+            <Text style={styles.subtitle}>Start your adventure today</Text>
           </View>
 
           <View style={styles.form}>
